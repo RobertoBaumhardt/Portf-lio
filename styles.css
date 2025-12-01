@@ -1,0 +1,135 @@
+:root{
+--bg:#f7f7f8;
+--card:#ffffff;
+--accent:#111111;
+--muted:#6b6b6b;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--accent); margin:0}
+.container{max-width:1100px;margin:0 auto;padding:24px}
+.site-header{background:linear-gradient(90deg,#0f1724,#111827);color:#fff;padding:40px 0}
+.site-header h1{font-size:1.8rem}
+.site-header .subtitle{opacity:0.9;margin-top:6px}
+.site-header .socials{margin-top:12px}
+.site-header .socials a{color:#fff;margin-right:12px;text-decoration:none;font-weight:600}
+
+
+.intro{background:transparent;padding:36px 0}
+.intro p{max-width:70ch}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;list-style:none;padding:0}
+.badges li{background:var(--card);padding:8px 12px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.05);font-weight:600}
+
+
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;padding:16px 0}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(16,24,40,0.06);display:flex;flex-direction:column}
+.card img{width:100%;height:200px;object-fit:cover}
+.card-body{padding:16px}
+.card-body h3{margin-bottom:8px}
+.btn{display:inline-block;padding:10px 14px;background:var(--accent);color:#fff;border-radius:10px;text-decoration:none;margin-top:8px}
+
+
+.certificates, .contact{padding:20px 0}
+.btn-outline{display:inline-block;padding:10px 14px;border-radius:10px;border:2px solid var(--accent);text-decoration:none;color:var(--accent);margin-top:8px}
+
+
+.site-footer{background:#0b1220;color:#cbd5e1;padding:18px 0;margin-top:30px;text-align:center}
+
+
+/* Responsividade */
+@media (max-width:700px){
+.site-header h1{font-size:1.3rem}
+.card img{height:150px}
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: 220px 1fr; /* largura fixa para o título + área para os cards */
+  gap: 2.5rem;
+  align-items: start;
+  padding: 3.5rem 0;
+}
+
+/* garante que o h2 fique alinhado à esquerda e com estilo do seu site */
+.projects > h2 {
+  margin: 0; 
+  font-size: 1.5rem;
+  line-height: 1.2;
+  /* se quiser alinhar verticalmente mais para o centro dos cards: */
+  padding-top: .5rem;
+}
+
+/* container dos cards */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr)); /* 3 colunas no desktop */
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+/* mantém o estilo atual dos cards que você já usa; ajuste se preciso */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(8,10,15,0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* imagem do card: ocupa topo, cropped uniformemente */
+.card img {
+  width: 100%;
+  height: 180px;           /* altura consistente para todos os cards */
+  object-fit: cover;
+  display: block;
+}
+
+/* corpo do card com padding */
+.card .card-body {
+  padding: 1rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  flex: 1 1 auto;
+}
+
+/* botão mantém o estilo do seu .btn existente - se já tiver, mantenha só a regra abaixo opcional */
+.btn {
+  display: inline-block;
+  padding: .5rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* --- RESPONSIVO --- */
+
+/* tablet: duas colunas de cards */
+@media (max-width: 1024px) {
+  .projects {
+    grid-template-columns: 200px 1fr;
+    gap: 1.75rem;
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+  }
+}
+
+/* mobile: título em cima, cards em uma coluna */
+@media (max-width: 700px) {
+  .projects {
+    grid-template-columns: 1fr; /* o título ocupa toda a largura */
+  }
+  .projects > h2 {
+    padding-top: 0;
+    margin-bottom: 1rem;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr; /* cards em pilha */
+    gap: 1rem;
+  }
+  .card img {
+    height: 160px; /* ajustar um pouco para mobile se quiser */
+  }
+}
